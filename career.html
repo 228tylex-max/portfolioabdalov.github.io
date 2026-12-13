@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьера — Портфолио Абдалов А.А.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .t-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ШАПКА (ME301) ===== */
+        .t-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eeeeee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .t-header__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 22px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .t-logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #000000;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .t-nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .t-nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .t-nav a:hover,
+        .t-nav a.active {
+            color: #ff5c35;
+        }
+
+        /* ===== ЗАГОЛОВОК РАЗДЕЛА ===== */
+        .t-page-head {
+            padding: 75px 0 55px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .t-uptitle {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #ff5c35;
+            margin-bottom: 14px;
+        }
+
+        .t-title {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.18;
+            color: #000000;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .t-section {
+            padding: 80px 0 100px;
+        }
+
+        .t-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .t-card {
+            background-color: #ffffff;
+            border: 1px solid #ececec;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .t-card--full {
+            grid-column: 1 / -1;
+        }
+
+        .t-card__num {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ff5c35;
+            background-color: #fff3f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .t-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 22px;
+            line-height: 1.3;
+        }
+
+        .t-card__lead {
+            font-size: 15px;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+
+        .t-list {
+            list-style: none;
+        }
+
+        .t-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 13px;
+            font-size: 15px;
+            color: #333333;
+        }
+
+        .t-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .t-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #ff5c35;
+        }
+
+        .t-list li strong {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .t-course-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ff5c35;
+            margin-bottom: 10px;
+        }
+
+        /* Кнопки */
+        .t-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            margin-top: auto;
+        }
+
+        .t-btn--outline {
+            background-color: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+        }
+
+        .t-btn--outline:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* Блок под картинку карьерной лестницы */
+        .t-image-wrap {
+            background-color: #f8f9fa;
+            border: 1px solid #ececec;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .t-image-wrap img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Таблица ФГОС в стиле Tilda */
+        .t-table-wrap {
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .t-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .t-table th {
+            background-color: #f8f9fa;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 18px 24px;
+            text-align: left;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .t-table td {
+            padding: 22px 24px;
+            border-bottom: 1px solid #eeeeee;
+            vertical-align: top;
+            font-size: 15px;
+            color: #333333;
+        }
+
+        .t-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .t-table td:first-child {
+            width: 32%;
+            font-weight: 700;
+            color: #000000;
+            background-color: #fcfcfc;
+            border-right: 1px solid #eeeeee;
+        }
+
+        .t-pk-list {
+            list-style: none;
+        }
+
+        .t-pk-list li {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .t-pk-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .t-pk-list strong {
+            color: #ff5c35;
+            font-weight: 700;
+        }
+
+        /* ===== ПОДВАЛ (FT03) ===== */
+        .t-footer {
+            background-color: #171717;
+            color: #999999;
+            padding: 60px 0;
+        }
+
+        .t-footer__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+        }
+
+        .t-footer__info {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .t-footer__info strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .t-footer__right {
+            text-align: right;
+        }
+
+        .t-footer__year {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .t-made-on {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #777777;
+            letter-spacing: 0.5px;
+        }
+
+        .t-made-on span {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #333333;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 960px) {
+            .t-header__inner {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .t-nav {
+                justify-content: center;
+                gap: 18px;
+            }
+            .t-page-head {
+                padding: 50px 0 40px;
+            }
+            .t-title {
+                font-size: 32px;
+            }
+            .t-section {
+                padding: 50px 0 70px;
+            }
+            .t-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .t-card {
+                padding: 26px 22px;
+            }
+            .t-table,
+            .t-table tbody,
+            .t-table tr,
+            .t-table td,
+            .t-table th {
+                display: block;
+                width: 100%;
+            }
+            .t-table th {
+                display: none;
+            }
+            .t-table td:first-child {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eeeeee;
+                background-color: #fff7f5;
+                color: #ff5c35;
+            }
+            .t-footer__inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .t-footer__right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="t-header">
+        <div class="t-header__inner">
+            <a href="index.html" class="t-logo">А.А. Абдалов</a>
+            <nav class="t-nav">
+                <a href="education.html">Обучение</a>
+                <a href="career.html" class="active">Карьера</a>
+                <a href="resume.html">Резюме</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="gallery.html">Работы</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="t-page-head">
+        <div class="t-container">
+            <div class="t-uptitle">Профессиональные компетенции и практический опыт</div>
+            <h1 class="t-title">Карьерный потенциал</h1>
+        </div>
+    </section>
+
+    <main class="t-section">
+        <div class="t-container">
+            <div class="t-grid">
+
+                <!-- Блок 01: Образование -->
+                <div class="t-card">
+                    <span class="t-card__num">01</span>
+                    <h2>Образование</h2>
+                    <ul class="t-list" style="margin-bottom: 28px;">
+                        <li><strong>Уровень:</strong> Среднее профессиональное</li>
+                        <li><strong>Организация:</strong> ГБПОУ «Южно-Уральский государственный технический колледж»</li>
+                        <li><strong>Специальность:</strong> 11.02.15 Инфокоммуникационные сети</li>
+                        <li><strong>Квалификация:</strong> Специалист по телекоммуникациям</li>
+                    </ul>
+                    <a href="#" class="t-btn t-btn--outline" target="_blank">
+                        <span>Учебный план ЮУрГТК</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+
+                <!-- Блок 02: Опыт и компетенции -->
+                <div class="t-card">
+                    <span class="t-card__num">02</span>
+                    <h2>Опыт и компетенции</h2>
+                    <div class="t-course-badge">2 курс</div>
+                    <ul class="t-list" style="margin-bottom: 22px;">
+                        <li>Учебные дисциплины по основам телекоммуникаций</li>
+                        <li>Учебная практика: монтаж базовых кабельных сетей</li>
+                    </ul>
+                    <div class="t-course-badge">3 курс</div>
+                    <ul class="t-list">
+                        <li>Учебные дисциплины по сетевому оборудованию</li>
+                        <li>Учебная практика: настройка сетевых протоколов и оборудования</li>
+                    </ul>
+                </div>
+
+                <!-- Блок 03: Карьерная лестница -->
+                <div class="t-card t-card--full">
+                    <span class="t-card__num">03</span>
+                    <h2>Карьерная лестница</h2>
+                    <p class="t-card__lead">Схема карьерного роста в сфере инфокоммуникаций:</p>
+                    <div class="t-image-wrap">
+                        <img src="rost.jpg" alt="Карьерная лестница">
+                    </div>
+                </div>
+
+                <!-- Блок 04: Таблица с ПК (ФГОС) -->
+                <div class="t-card t-card--full">
+                    <span class="t-card__num">04</span>
+                    <h2>Профессиональные компетенции (ФГОС)</h2>
+                    <p class="t-card__lead">Виды деятельности и соответствующие им профессиональные компетенции:</p>
+
+                    <div class="t-table-wrap">
+                        <table class="t-table">
+                            <thead>
+                                <tr>
+                                    <th>Виды деятельности</th>
+                                    <th>Профессиональные компетенции (ПК)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ВД 1. Техническая эксплуатация инфокоммуникационных сетей связи</td>
+                                    <td>
+                                        <ul class="t-pk-list">
+                                            <li><strong>ПК 1.1.</strong> Выполнять монтаж и настройку сетей проводного и беспроводного абонентского доступа в соответствии с действующими отраслевыми стандартами.</li>
+                                            <li><strong>ПК 1.2.</strong> Выполнять монтаж, демонтаж и техническое обслуживание кабелей связи и оконечных структурированных кабельных устройств.</li>
+                                            <li><strong>ПК 1.3.</strong> Администрировать инфокоммуникационные сети с использованием сетевых протоколов.</li>
+                                            <li><strong>ПК 1.4.</strong> Осуществлять текущее обслуживание оборудования мультисервисных сетей доступа.</li>
+                                            <li><strong>ПК 1.5.</strong> Выполнять монтаж и первичную инсталляцию компьютерных сетей.</li>
+                                            <li><strong>ПК 1.6.</strong> Выполнять инсталляцию и настройку компьютерных платформ для предоставления телематических услуг связи.</li>
+                                            <li><strong>ПК 1.7.</strong> Производить администрирование сетевого оборудования.</li>
+                                            <li><strong>ПК 1.8.</strong> Выполнять монтаж, первичную инсталляцию, настройку систем видеонаблюдения и безопасности.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ВД 2. Техническая эксплуатация инфокоммуникационных систем</td>
+                                    <td>
+                                        <ul class="t-pk-list">
+                                            <li><strong>ПК 2.1.</strong> Выполнять монтаж, демонтаж, первичную инсталляцию, мониторинг, диагностику инфокоммуникационных систем передачи.</li>
+                                            <li><strong>ПК 2.2.</strong> Устранять аварии и повреждения оборудования инфокоммуникационных систем.</li>
+                                            <li><strong>ПК 2.3.</strong> Разрабатывать проекты инфокоммуникационных сетей и систем связи для предприятий малого и среднего бизнеса.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ВД 3. Обеспечение информационной безопасности сетей и систем связи</td>
+                                    <td>
+                                        <ul class="t-pk-list">
+                                            <li><strong>ПК 3.1.</strong> Выявлять угрозы и уязвимости в сетевой инфраструктуре с использованием системы анализа защищенности.</li>
+                                            <li><strong>ПК 3.2.</strong> Разрабатывать комплекс методов и средств защиты информации в инфокоммуникационных сетях и системах связи.</li>
+                                            <li><strong>ПК 3.3.</strong> Осуществлять текущее администрирование для защиты сетей и систем связи с использованием специализированного ПО и оборудования.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ВД 4. Организация производственной деятельности персонала</td>
+                                    <td>
+                                        <ul class="t-pk-list">
+                                            <li><strong>ПК 4.1.</strong> Планировать работу и обеспечение текущей деятельности структурных подразделений отрасли связи материально-техническими ресурсами.</li>
+                                            <li><strong>ПК 4.2.</strong> Организовывать работу подчиненного персонала.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ВД 5. Адаптация конвергентных инфокоммуникационных технологий</td>
+                                    <td>
+                                        <ul class="t-pk-list">
+                                            <li><strong>ПК 5.1.</strong> Анализировать современные конвергентные технологии и системы для выбора оптимальных решений в соответствии с требованиями заказчика.</li>
+                                            <li><strong>ПК 5.2.</strong> Выполнять адаптацию, монтаж, установку и настройку конвергентных инфокоммуникационных систем.</li>
+                                            <li><strong>ПК 5.3.</strong> Администрировать конвергентные системы в соответствии с рекомендациями Международного союза электросвязи.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="t-footer">
+        <div class="t-container">
+            <div class="t-footer__inner">
+                <div class="t-footer__info">
+                    <strong>© 2026 Абдалов А.А.</strong><br>
+                    ГБПОУ «Южно-Уральский государственный технический колледж»<br>
+                    Сайт создан с помощью Netlify
+                </div>
+                <div class="t-footer__right">
+                    <div class="t-footer__year">2026</div>
+                    <div class="t-made-on"><span>T</span> Made on Tilda Style</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
