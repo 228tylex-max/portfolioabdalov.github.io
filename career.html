@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обучение — Портфолио Абдалов А.А.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .t-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ШАПКА (ME301) ===== */
+        .t-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eeeeee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .t-header__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 22px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .t-logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #000000;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .t-nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .t-nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .t-nav a:hover,
+        .t-nav a.active {
+            color: #ff5c35;
+        }
+
+        /* ===== ЗАГОЛОВОК РАЗДЕЛА ===== */
+        .t-page-head {
+            padding: 75px 0 55px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .t-uptitle {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #ff5c35;
+            margin-bottom: 14px;
+        }
+
+        .t-title {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.18;
+            color: #000000;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .t-section {
+            padding: 80px 0 100px;
+        }
+
+        .t-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .t-card {
+            background-color: #ffffff;
+            border: 1px solid #ececec;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+        }
+
+        .t-card__num {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ff5c35;
+            background-color: #fff3f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .t-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 22px;
+            line-height: 1.3;
+        }
+
+        .t-list {
+            list-style: none;
+        }
+
+        .t-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 13px;
+            font-size: 15px;
+            color: #333333;
+        }
+
+        .t-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .t-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #ff5c35;
+        }
+
+        .t-list li strong {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* Блок рабочей профессии */
+        .t-card__lead {
+            font-size: 15px;
+            color: #555555;
+            margin-bottom: 14px;
+        }
+
+        .t-profession-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff5c35;
+            line-height: 1.25;
+            margin-bottom: 22px;
+            padding: 16px 20px;
+            background-color: #fff7f5;
+            border-radius: 12px;
+            border-left: 4px solid #ff5c35;
+        }
+
+        .t-card__sub {
+            font-size: 15px;
+            color: #333333;
+            margin-bottom: 18px;
+        }
+
+        .t-card__sub strong {
+            color: #000000;
+        }
+
+        .t-card__subheading {
+            font-size: 15px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        /* Аккордеон документов */
+        .t-accordion {
+            border: 1px solid #e4e4e4;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+            overflow: hidden;
+        }
+
+        .t-accordion summary {
+            list-style: none;
+            padding: 16px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #000000;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .t-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .t-accordion summary:hover {
+            background-color: #f2f2f2;
+        }
+
+        .t-accordion__plus {
+            font-size: 20px;
+            font-weight: 500;
+            color: #ff5c35;
+            transition: transform 0.25s ease;
+        }
+
+        .t-accordion[open] .t-accordion__plus {
+            transform: rotate(45deg);
+        }
+
+        .t-accordion__body {
+            padding: 0 20px 18px;
+        }
+
+        /* Кнопки */
+        .t-btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .t-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .t-btn--primary {
+            background-color: #ff5c35;
+            color: #ffffff;
+            border: 2px solid #ff5c35;
+        }
+
+        .t-btn--primary:hover {
+            background-color: #e64a24;
+            border-color: #e64a24;
+        }
+
+        .t-btn--outline {
+            background-color: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+        }
+
+        .t-btn--outline:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* ===== ПОДВАЛ (FT03) ===== */
+        .t-footer {
+            background-color: #171717;
+            color: #999999;
+            padding: 60px 0;
+        }
+
+        .t-footer__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+        }
+
+        .t-footer__info {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .t-footer__info strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .t-footer__right {
+            text-align: right;
+        }
+
+        .t-footer__year {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .t-made-on {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #777777;
+            letter-spacing: 0.5px;
+        }
+
+        .t-made-on span {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #333333;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 960px) {
+            .t-header__inner {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .t-nav {
+                justify-content: center;
+                gap: 18px;
+            }
+            .t-page-head {
+                padding: 50px 0 40px;
+            }
+            .t-title {
+                font-size: 32px;
+            }
+            .t-section {
+                padding: 50px 0 70px;
+            }
+            .t-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .t-card {
+                padding: 26px 22px;
+            }
+            .t-profession-name {
+                font-size: 20px;
+            }
+            .t-footer__inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .t-footer__right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="t-header">
+        <div class="t-header__inner">
+            <a href="https://abdalovaportfolio.fo.team/" class="t-logo">А.А. Абдалов</a>
+            <nav class="t-nav">
+                <a href="https://abdalovaportfolio.fo.team/rootpage404bae6c4dcdfe1b" class="active">Обучение</a>
+                <a href="career.html">Карьера</a>
+                <a href="resume.html">Резюме</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="gallery.html">Работы</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="t-page-head">
+        <div class="t-container">
+            <div class="t-uptitle">Подготовка специалистов среднего звена</div>
+            <h1 class="t-title">Образовательная программа</h1>
+        </div>
+    </section>
+
+    <main class="t-section">
+        <div class="t-container">
+            <div class="t-grid">
+
+                <!-- Блок 01 -->
+                <div class="t-card">
+                    <span class="t-card__num">01</span>
+                    <h2>Основные сведения</h2>
+                    <ul class="t-list">
+                        <li><strong>Организация:</strong> ГБПОУ «Южно-Уральский государственный технический колледж» (ЮУрГТК)</li>
+                        <li><strong>Специальность:</strong> 11.02.15 Инфокоммуникационные сети и системы связи</li>
+                        <li><strong>Квалификация:</strong> Специалист по монтажу и обслуживанию телекоммуникаций</li>
+                        <li><strong>Срок обучения:</strong> 2025–2029 гг.</li>
+                        <li><strong>Область деятельности:</strong> Связь, информационные и коммуникационные технологии</li>
+                    </ul>
+                </div>
+
+                <!-- Блок 02 -->
+                <div class="t-card">
+                    <span class="t-card__num">02</span>
+                    <h2>Виды деятельности (ФГОС)</h2>
+                    <ul class="t-list">
+                        <li>Организация и обеспечение работы инфокоммуникационных сетей</li>
+                        <li>Эксплуатация телекоммуникационного оборудования и сетей связи</li>
+                        <li>Обеспечение информационной безопасности телекоммуникационных систем</li>
+                        <li>Выполнение работ по профессиям рабочих, должностям служащих</li>
+                    </ul>
+                </div>
+
+                <!-- Блок 03 -->
+                <div class="t-card">
+                    <span class="t-card__num">03</span>
+                    <h2>Рабочая профессия</h2>
+                    <p class="t-card__lead">В рамках освоения программы студенты получают рабочую профессию:</p>
+                    <div class="t-profession-name">14601 Монтажник оборудования связи</div>
+                    <p class="t-card__sub"><strong>Сфера деятельности:</strong> установка, настройка, диагностика и ремонт компьютерной техники, локальных сетей и офисного оборудования.</p>
+                    <div class="t-card__subheading">Что делает специалист:</div>
+                    <ul class="t-list" style="margin-bottom: 18px;">
+                        <li>Собирает и разбирает персональные компьютеры и серверы;</li>
+                        <li>Устанавливает и настраивает операционные системы и прикладное ПО;</li>
+                        <li>Прокладывает и администрирует локальные сети;</li>
+                        <li>Проводит диагностику неисправностей и замену комплектующих;</li>
+                        <li>Обеспечивает бесперебойную работу офисной техники.</li>
+                    </ul>
+                    <p class="t-card__sub" style="margin-bottom: 0;"><strong>Где можно работать:</strong> IT-отделы предприятий, сервисные центры, системные интеграторы, телекоммуникационные компании.</p>
+                </div>
+
+                <!-- Блок 04 -->
+                <div class="t-card">
+                    <span class="t-card__num">04</span>
+                    <h2>Документы</h2>
+                    <p class="t-card__lead">Нажмите для просмотра списка профстандартов:</p>
+
+                    <details class="t-accordion">
+                        <summary>
+                            <span>Профстандарты</span>
+                            <span class="t-accordion__plus">+</span>
+                        </summary>
+                        <div class="t-accordion__body">
+                            <div class="t-btn-stack">
+                                <a href="https://classinform.ru/profstandarty/06.038-spetcialist-po-montazhu-telekommunikatcionnogo-oborudovaniia.html?ysclid=mvf4tz0nda536375628" class="t-btn t-btn--primary" target="_blank">
+                                    <span>Профстандарт 06.038</span>
+                                    <span>↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="t-btn-stack">
+                        <a href="https://spo35-vksiit.gosuslugi.ru/netcat_files/22/4/11_02_15_Infokommunikatsionnye_seti_i_sistemy_svyazi.pdf?ysclid=mvf4v33zus821622033" class="t-btn t-btn--outline" target="_blank">
+                            <span>ФГОС по специальности</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="https://sudact.ru/law/prikaz-minobrnauki-rossii-ot-09122016-n-1584/" class="t-btn t-btn--outline" target="_blank">
+                            <span>Профессия рабочего</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="https://sustec.ru/wp-content/uploads/2026/07/up_11.02.15_3g10m_2026_prof-t.pdf" class="t-btn t-btn--outline" target="_blank">
+                            <span>Программа ЮУрГТК</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="t-footer">
+        <div class="t-container">
+            <div class="t-footer__inner">
+                <div class="t-footer__info">
+                    <strong>© 2026 Абдалов А.А.</strong><br>
+                    ГБПОУ «Южно-Уральский государственный технический колледж»
+                </div>
+                <div class="t-footer__right">
+                    <div class="t-footer__year">2026</div>
+                    <div class="t-made-on"><span>T</span> Made on Tilda Style</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
