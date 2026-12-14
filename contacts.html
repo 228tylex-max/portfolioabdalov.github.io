@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Портфолио Абдалов А.А.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .t-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ШАПКА (ME301) ===== */
+        .t-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eeeeee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .t-header__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 22px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .t-logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #000000;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .t-nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .t-nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .t-nav a:hover,
+        .t-nav a.active {
+            color: #ff5c35;
+        }
+
+        /* ===== ЗАГОЛОВОК РАЗДЕЛА ===== */
+        .t-page-head {
+            padding: 75px 0 55px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .t-uptitle {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #ff5c35;
+            margin-bottom: 14px;
+        }
+
+        .t-title {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.18;
+            color: #000000;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .t-section {
+            padding: 80px 0 100px;
+        }
+
+        .t-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .t-card {
+            background-color: #ffffff;
+            border: 1px solid #ececec;
+            border-left: 4px solid #ff5c35;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .t-card--full {
+            grid-column: 1 / -1;
+        }
+
+        .t-card__num {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ff5c35;
+            background-color: #fff3f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .t-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .t-contact-box {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .t-photo {
+            width: 140px;
+            height: 175px;
+            object-fit: cover;
+            border-radius: 14px;
+            flex-shrink: 0;
+            border: 1px solid #ececec;
+            background-color: #f8f9fa;
+        }
+
+        .t-contact-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 14px;
+        }
+
+        .t-contact-list {
+            list-style: none;
+            margin-bottom: 18px;
+        }
+
+        .t-contact-list li {
+            font-size: 15px;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+
+        .t-contact-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .t-contact-list a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .t-contact-list a:hover {
+            color: #ff5c35;
+        }
+
+        .t-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .t-social-link {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #e6e6e6;
+            color: #1a1a1a;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .t-social-link:hover {
+            background-color: #ff5c35;
+            border-color: #ff5c35;
+            color: #ffffff;
+        }
+
+        .t-form-embed {
+            background-color: #f8f9fa;
+            border: 1px solid #ececec;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .t-form-embed iframe {
+            width: 100%;
+            min-height: 620px;
+            border: 0;
+            border-radius: 8px;
+            display: block;
+            background-color: #ffffff;
+        }
+
+        /* ===== ПОДВАЛ (FT03) ===== */
+        .t-footer {
+            background-color: #171717;
+            color: #999999;
+            padding: 60px 0;
+        }
+
+        .t-footer__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+        }
+
+        .t-footer__info {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .t-footer__info strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .t-footer__right {
+            text-align: right;
+        }
+
+        .t-footer__year {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .t-made-on {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #777777;
+            letter-spacing: 0.5px;
+        }
+
+        .t-made-on span {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #333333;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 960px) {
+            .t-header__inner {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .t-nav {
+                justify-content: center;
+                gap: 18px;
+            }
+            .t-page-head {
+                padding: 50px 0 40px;
+            }
+            .t-title {
+                font-size: 32px;
+            }
+            .t-section {
+                padding: 50px 0 70px;
+            }
+            .t-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .t-card {
+                padding: 26px 22px;
+            }
+            .t-contact-box {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .t-form-embed iframe {
+                min-height: 540px;
+            }
+            .t-footer__inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .t-footer__right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="t-header">
+        <div class="t-header__inner">
+            <a href="index.html" class="t-logo">А.А. Абдалов</a>
+            <nav class="t-nav">
+                <a href="education.html">Обучение</a>
+                <a href="career.html">Карьера</a>
+                <a href="resume.html">Резюме</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="gallery.html">Работы</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="contacts.html" class="active">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="t-page-head">
+        <div class="t-container">
+            <div class="t-uptitle">Портфолио карьерного достижения</div>
+            <h1 class="t-title">Контакты</h1>
+        </div>
+    </section>
+
+    <main class="t-section">
+        <div class="t-container">
+            <div class="t-grid">
+
+                <!-- 01. Контактная информация, фото и соцсети -->
+                <article class="t-card t-card--full">
+                    <span class="t-card__num">01</span>
+                    <h2>Свяжитесь со мной. Абдалов Арсений Анатольевич</h2>
+                    <div class="t-contact-box">
+                        <img class="t-photo" src="" alt="Абдалов Арсений Анатольевич">
+                        <div>
+                            <div class="t-contact-name">Абдалов Арсений Анатольевич</div>
+                            <ul class="t-contact-list">
+                                <li><strong>Телефон:</strong> <a href="tel:+79000000000">Укажите номер телефона</a></li>
+                                <li><strong>Электронная почта:</strong> <a href="mailto:228tylex@gmail.com">228tylex@gmail.com</a></li>
+                            </ul>
+                            <div class="t-socials">
+                                <a href="https://t.me/senyapuzo110" class="t-social-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+                                <a href="" class="t-social-link" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 02. Форма обратной связи -->
+                <article class="t-card t-card--full">
+                    <span class="t-card__num">02</span>
+                    <h2>Форма обратной связи</h2>
+                    <div class="t-form-embed">
+                        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd_M_Us4FbhVqVbt6sG6Qgvq6psXTNCFL9IzeKBno23hGI4-Q/viewform?embedded=true" title="Форма обратной связи"></iframe>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="t-footer">
+        <div class="t-container">
+            <div class="t-footer__inner">
+                <div class="t-footer__info">
+                    <strong>© 2026 Абдалов А.А.</strong><br>
+                    ГБПОУ «Южно-Уральский государственный технический колледж»
+                </div>
+                <div class="t-footer__right">
+                    <div class="t-footer__year">2026</div>
+                    <div class="t-made-on"><span>T</span> Made on Tilda Style</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
