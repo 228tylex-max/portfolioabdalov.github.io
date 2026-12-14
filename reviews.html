@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рекомендации и отзывы — Портфолио Абдалов А.А.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .t-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ШАПКА (ME301) ===== */
+        .t-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eeeeee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .t-header__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 22px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .t-logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #000000;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .t-nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .t-nav a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .t-nav a:hover,
+        .t-nav a.active {
+            color: #ff5c35;
+        }
+
+        /* ===== ЗАГОЛОВОК РАЗДЕЛА ===== */
+        .t-page-head {
+            padding: 75px 0 55px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .t-uptitle {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #ff5c35;
+            margin-bottom: 14px;
+        }
+
+        .t-title {
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.18;
+            color: #000000;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .t-section {
+            padding: 80px 0 100px;
+        }
+
+        .t-card {
+            background-color: #ffffff;
+            border: 1px solid #ececec;
+            border-left: 4px solid #ff5c35;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .t-card__num {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ff5c35;
+            background-color: #fff3f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .t-card__role {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #777777;
+            margin-bottom: 8px;
+        }
+
+        .t-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .t-card p {
+            font-size: 15px;
+            color: #333333;
+            margin-bottom: 14px;
+        }
+
+        .t-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== ПОДВАЛ (FT03) ===== */
+        .t-footer {
+            background-color: #171717;
+            color: #999999;
+            padding: 60px 0;
+        }
+
+        .t-footer__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+        }
+
+        .t-footer__info {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .t-footer__info strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .t-footer__right {
+            text-align: right;
+        }
+
+        .t-footer__year {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .t-made-on {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #777777;
+            letter-spacing: 0.5px;
+        }
+
+        .t-made-on span {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #333333;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 960px) {
+            .t-header__inner {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .t-nav {
+                justify-content: center;
+                gap: 18px;
+            }
+            .t-page-head {
+                padding: 50px 0 40px;
+            }
+            .t-title {
+                font-size: 32px;
+            }
+            .t-section {
+                padding: 50px 0 70px;
+            }
+            .t-card {
+                padding: 26px 22px;
+            }
+            .t-footer__inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .t-footer__right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="t-header">
+        <div class="t-header__inner">
+            <a href="index.html" class="t-logo">А.А. Абдалов</a>
+            <nav class="t-nav">
+                <a href="education.html">Обучение</a>
+                <a href="career.html">Карьера</a>
+                <a href="resume.html">Резюме</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="gallery.html">Работы</a>
+                <a href="reviews.html" class="active">Отзывы</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="t-page-head">
+        <div class="t-container">
+            <div class="t-uptitle">Портфолио карьерного достижения</div>
+            <h1 class="t-title">Рекомендации и отзывы</h1>
+        </div>
+    </section>
+
+    <main class="t-section">
+        <div class="t-container">
+
+            <!-- 01. Рекомендация со стороны классного руководителя -->
+            <article class="t-card">
+                <span class="t-card__num">01</span>
+                <div class="t-card__role">Классный руководитель</div>
+                <h2>Рекомендация со стороны Пашкевич Л.В., Куратора группы ИК-235/Б </h2>
+                <p>Характеристика Абдалова Арсения Анатольевича, 2007 г.р.</p>
+                <p>До 9 класса обучался в школе № 50, с 10 по 11 класс — в школе № 153. В 2025 году поступил в ГБПОУ «Южно-Уральский государственный технический колледж» на специальность 11.02.15 «Инфокоммуникационные сети и системы связи». В процессе обучения проявляет себя с положительной стороны, к учебным поручениям относится ответственно, в общении с преподавателями и одногруппниками вежлив и доброжелателен.</p>
+                <p>В коллективе группы пользуется уважением, умеет конструктивно обсудить рабочие вопросы, способен работать в команде и брать ответственность. Отличается внимательностью, обучаемостью и стремлением к развитию.</p>
+                <p>Вредных привычек не имеет, дисциплину не нарушает, к критике относится адекватно и старается учитывать замечания.</p>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="t-footer">
+        <div class="t-container">
+            <div class="t-footer__inner">
+                <div class="t-footer__info">
+                    <strong>© 2026 Абдалов А.А.</strong><br>
+                    ГБПОУ «Южно-Уральский государственный технический колледж»
+                </div>
+                <div class="t-footer__right">
+                    <div class="t-footer__year">2026</div>
+                    <div class="t-made-on"><span>T</span> Made on Tilda Style</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
